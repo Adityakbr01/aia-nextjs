@@ -1,5 +1,8 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+/* Explicit path: tw-animate-css exports only a `style` condition, which the
+   @tailwindcss/turbopack Node loader cannot resolve (bare-specifier error in
+   dev). A relative file path resolves identically in dev and build. */
+@import "../node_modules/tw-animate-css/dist/tw-animate.css";
 
 @font-face {
   font-family: "Poppins";

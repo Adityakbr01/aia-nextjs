@@ -1,0 +1,59 @@
+$ next build
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 278ms
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 28.8s
+  Running TypeScript ...
+  Finished TypeScript in 53s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/93) ...
+  Generating static pages using 11 workers (23/93) 
+  Generating static pages using 11 workers (46/93) 
+  Generating static pages using 11 workers (69/93) 
+✓ Generating static pages using 11 workers (93/93) in 5.9s
+  Finalizing page optimization ...
+
+Route (app)                                Revalidate  Expire
+┌ ○ /                                              1m      1y
+├ ○ /_not-found
+├ ○ /about-aia                                     1m      1y
+├ ○ /aia-times                                     1m      1y
+├ ○ /aia-times/flip-book                           1m      1y
+├ ○ /alumni-network                                1m      1y
+├ ƒ /api/revalidate
+├ ○ /blogs                                         1m      1y
+├   /blogs/[id]
+│ ├ ● /blogs/cisa-study-material                   1m      1y
+│ ├ ● /blogs/cisa-certification                    1m      1y
+│ ├ ● /blogs/cisa-vs-cia                           1m      1y
+│ └ ● [+63 more paths]
+├ ƒ /blogs/course/[courseName]
+├ ○ /cams                                          1m      1y
+├ ○ /cams-free-resources                           1m      1y
+├ ○ /cfe-curriculum                                1m      1y
+├ ƒ /cfe-free-resource/[questions_module]
+├ ○ /cfe-free-resources                            1m      1y
+├ ○ /cia-challenge-curriculum                      1m      1y
+├ ○ /cia-curriculum                                1m      1y
+├ ○ /cia-free-resources                            1m      1y
+├ ○ /cisa                                          1m      1y
+├ ○ /cisa-free-resources                           1m      1y
+├ ○ /contact                                       1m      1y
+├ ○ /corporate-training                            1m      1y
+├ ○ /enroll-now                                    1m      1y
+├ ○ /fillter                                       1m      1y
+├ ○ /manifest.webmanifest
+├ ƒ /passout-stories/[slug]
+├ ○ /policies                                      1m      1y
+├ ○ /robots.txt
+├ ○ /terms-and-conditions                          1m      1y
+└ ○ /thank-you                                     1m      1y
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
