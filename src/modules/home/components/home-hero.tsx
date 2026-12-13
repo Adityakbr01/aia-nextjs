@@ -273,7 +273,7 @@ export default function HomeHero({ slug, bottombar = false }: any) {
   const [ssgBanner] = useState(() => getBannerForSlug(slug));
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
-  const [carouselSlides, setCarouselSlides] = useState(() =>
+  const [carouselSlides, setCarouselSlides] = useState<BannerSlide[]>(() =>
     ssgBanner?.slides?.length
       ? ssgBanner.slides
       : slug === "home"

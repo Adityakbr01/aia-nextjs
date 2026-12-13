@@ -41,7 +41,7 @@ const ContactMap = ({ courseCode }: any) => {
   //   if (!mapData || !imageUrl) return;
 
   //   const container = L.DomUtil.get("map");
-  //   if (container && container._leaflet_id) container._leaflet_id = null;
+  //   if (container && (container as any)._leaflet_id) (container as any)._leaflet_id = null;
 
   //   const makePin = () => {
   //     const svg = `
@@ -86,7 +86,7 @@ const ContactMap = ({ courseCode }: any) => {
   //     continuousWorld: true,
   //   }).addTo(map);
 
-  //   const cluster = L.markerClusterGroup({
+  //   const cluster = (L as any).markerClusterGroup({
   //     showCoverageOnHover: false,
   //     spiderfyOnMaxZoom: true,
   //     disableClusteringAtZoom: 6,
@@ -185,10 +185,10 @@ const ContactMap = ({ courseCode }: any) => {
   //     markerOriginalLngs.set(marker, coords[1]);
 
   //     marker.bindPopup(popupHtml, { minWidth, maxWidth });
-  //     marker.on("mouseover", function () {
+  //     marker.on("mouseover", function (this: any) {
   //       this.openPopup();
   //     });
-  //     marker.on("mouseout", function () {
+  //     marker.on("mouseout", function (this: any) {
   //       this.closePopup();
   //     });
 
@@ -202,7 +202,7 @@ const ContactMap = ({ courseCode }: any) => {
   //     if (bounds.isValid()) map.fitBounds(bounds.pad(0.25), { maxZoom: 4 });
   //   }
 
-  //   return () => map.remove();
+  //   return () => { map.remove(); };
   // }, [mapData, imageUrl]);
 
   // if (isLoading) {

@@ -35,11 +35,11 @@ const ContactHero = () => {
     const params = new URLSearchParams(window.location.search);
 
     const utmSource = params.get("utm_source");
-      if (utmSource) localStorage.setItem("utm_source", utmSource);
+      if (utmSource) localStorage.setItem("utm_source", utmSource || "");
     const utmMedium = params.get("utm_medium");
-      if (utmMedium) localStorage.setItem("utm_medium", utmMedium);
+      if (utmMedium) localStorage.setItem("utm_medium", utmMedium || "");
     const utmCampaign = params.get("utm_campaign");
-      if (utmCampaign) localStorage.setItem("utm_campaign", utmCampaign);
+      if (utmCampaign) localStorage.setItem("utm_campaign", utmCampaign || "");
     setFormData((prev: any) => ({
       ...prev,
       utm_source: localStorage.getItem("utm_source") || "",
@@ -139,6 +139,9 @@ const ContactHero = () => {
           referred_from: "",
           userMessage: "",
           userType: "contact",
+          utm_source: "",
+          utm_medium: "",
+          utm_campaign: "",
         });
         toast.success(res?.data?.msg || "Enquiry Successfully Created");
         setErrors({});

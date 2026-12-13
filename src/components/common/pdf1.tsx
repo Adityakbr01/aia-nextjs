@@ -69,7 +69,7 @@ export const TestimonialSlider = ({ reviews, className }: any) => {
     center: { x: 0, opacity: 1 },
     exit: (d: any) => ({ x: d === "right" ? "-100%" : "100%", opacity: 0 }),
   };
-  const ease = [0.4, 0, 0.2, 1];
+  const ease: any = [0.4, 0, 0.2, 1];
 
   const thumbContainerRef = useRef<any>(null);
   const thumbRefs = useRef<any[]>([]);

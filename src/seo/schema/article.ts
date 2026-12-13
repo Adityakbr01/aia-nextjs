@@ -1,3 +1,4 @@
+/** Article/BlogPosting factory for blog rich results: headline, image, ISO dates, Organization author/publisher. */
 import type { Thing } from "schema-dts";
 import type { BlogSchemaOptions } from "@/seo/types";
 import { SITE_LOGO, SITE_NAME, SITE_ORIGIN, getCanonicalUrl } from "@/seo/site";

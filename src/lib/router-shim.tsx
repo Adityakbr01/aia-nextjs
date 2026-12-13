@@ -64,10 +64,12 @@ export function NavLink({ to, className, children, ...rest }: NavLinkProps) {
   const href = toHref(to);
   const isActive = pathname === href || pathname.startsWith(`${href}/`);
   const resolvedClassName =
-    typeof className === "function" ? className({ isActive }) : className;
+    typeof className === "function"
+      ? (className as unknown as (p: { isActive: boolean }) => string)({ isActive })
+      : className;
   const resolvedChildren =
     typeof children === "function"
-      ? (children as (p: { isActive: boolean }) => React.ReactNode)({ isActive })
+      ? (children as unknown as (p: { isActive: boolean }) => React.ReactNode)({ isActive })
       : children;
   return (
     <Link to={href} className={resolvedClassName} {...rest}>

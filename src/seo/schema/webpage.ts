@@ -1,3 +1,4 @@
+/** WebPage and BreadcrumbList factories, linked to the WebSite/Organization `@id`s. */
 import type { Thing } from "schema-dts";
 import type { BreadcrumbItem } from "@/seo/types";
 import { SITE_LOGO, SITE_NAME, SITE_ORIGIN, getCanonicalUrl } from "@/seo/site";
@@ -49,7 +50,7 @@ export function createBreadcrumbSchema(
   return {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,
-    itemListElement: items.map((item: any, index: any) => ({
+    itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,

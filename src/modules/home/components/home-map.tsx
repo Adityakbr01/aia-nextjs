@@ -51,7 +51,7 @@ const HomeMap = ({ courseCode }: any) => {
     if (!mapData || !imageUrl || !mapRef.current) return;
 
     const container = mapRef.current;
-    if (container && container._leaflet_id) container._leaflet_id = null;
+    if (container && (container as any)._leaflet_id) (container as any)._leaflet_id = null;
 
     const map = L.map(container, {
       center: [20, 0],
@@ -76,12 +76,15 @@ const HomeMap = ({ courseCode }: any) => {
       maxZoom: 20,
       noWrap: false,
       continuousWorld: true,
-    });
-    const origCreateTile = tileLayer.createTile;
-    tileLayer.createTile = function (coords: any, done: any) {
-      const tile = origCreateTile.call(this, coords, done);
-      tile.alt = "World Map Tile";
-      tile.title = "World Map Tile";
+    } as L.TileLayerOptions);
+    const tileLayerWithCreateTile = tileLayer as L.TileLayer & {
+      createTile: (coords: L.Coords, done?: L.DoneCallback) => HTMLElement;
+    };
+    const origCreateTile = tileLayerWithCreateTile.createTile.bind(tileLayer);
+    tileLayerWithCreateTile.createTile = function (coords, done) {
+      const tile = origCreateTile(coords, done) as HTMLImageElement;
+      (tile as any).alt = "World Map Tile";
+      (tile as any).title = "World Map Tile";
       tile.setAttribute("role", "presentation");
       return tile;
     };
@@ -135,7 +138,7 @@ const HomeMap = ({ courseCode }: any) => {
       </div>
     `;
 
-    const allLatLngs: any[] = [];
+    const allLatLngs: L.LatLngExpression[] = [];
 
     mapData.forEach((student: any, index: any) => {
       const lat = parseCoordinate(student.country_latitude);
@@ -169,45 +172,51 @@ const HomeMap = ({ courseCode }: any) => {
         closeOnClick: true,
       });
 
-      marker.on("click", function () {
+      marker.on("click", function (this: L.Marker) {
         map.setView([lat, lng], 6, { animate: true });
         this.openPopup();
       });
 
-      marker.on("mouseover", function () {
+      marker.on("mouseover", function (this: L.Marker) {
         this.openPopup();
       });
 
-      marker.on("mouseout", function (e: any) {
-        const popupEl = this.getPopup()?.getElement();
+      marker.on("mouseout", function (this: L.Marker, e: L.LeafletMouseEvent) {
+        const popupEl = this.getPopup()?.getElement() as
+          | (HTMLElement & { _mouseoutHandler?: (ev: MouseEvent) => void })
+          | undefined;
         if (
           popupEl &&
           e.originalEvent?.relatedTarget &&
-          popupEl.contains(e.originalEvent.relatedTarget)
+          popupEl.contains(e.originalEvent.relatedTarget as Node)
         )
           return;
         this.closePopup();
       });
 
-      marker.on("popupopen", function () {
-        const popupEl = this.getPopup()?.getElement();
+      marker.on("popupopen", function (this: L.Marker) {
+        const popupEl = this.getPopup()?.getElement() as
+          | (HTMLElement & { _mouseoutHandler?: (ev: MouseEvent) => void })
+          | undefined;
         if (!popupEl) return;
         const self = this;
-        popupEl._mouseoutHandler = function (e: any) {
-          if (!popupEl.contains(e.relatedTarget)) self.closePopup();
+        (popupEl as any)._mouseoutHandler = function (e: MouseEvent) {
+          if (!popupEl.contains(e.relatedTarget as Node)) self.closePopup();
         };
-        popupEl.addEventListener("mouseleave", popupEl._mouseoutHandler);
+        popupEl.addEventListener("mouseleave", (popupEl as any)._mouseoutHandler);
       });
 
-      marker.on("popupclose", function () {
-        const popupEl = this.getPopup()?.getElement();
+      marker.on("popupclose", function (this: L.Marker) {
+        const popupEl = this.getPopup()?.getElement() as
+          | (HTMLElement & { _mouseoutHandler?: (ev: MouseEvent) => void })
+          | undefined;
         if (popupEl?._mouseoutHandler) {
-          popupEl.removeEventListener("mouseleave", popupEl._mouseoutHandler);
+          popupEl.removeEventListener("mouseleave", (popupEl as any)._mouseoutHandler);
         }
       });
 
       layerGroup.addLayer(marker);
-      allLatLngs.push([lat, lng]);
+      allLatLngs.push([lat, lng] as L.LatLngTuple);
     });
 
     layerGroup.addTo(map);
@@ -217,7 +226,9 @@ const HomeMap = ({ courseCode }: any) => {
       if (bounds.isValid()) map.fitBounds(bounds.pad(0.25), { maxZoom: 4 });
     }
 
-    return () => map.remove();
+    return () => {
+      map.remove();
+    };
   }, [mapData, imageUrl]);
 
   if (isLoading) {

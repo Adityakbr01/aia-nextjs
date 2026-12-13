@@ -110,9 +110,9 @@ export default function CourseEnquiryForm({
     const utmMedium = params.get("utm_medium") || localStorage.getItem("utm_medium") || "";
     const utmCampaign = params.get("utm_campaign") || localStorage.getItem("utm_campaign") || "";
 
-    if (params.get("utm_source")) localStorage.setItem("utm_source", utmSource);
-    if (params.get("utm_medium")) localStorage.setItem("utm_medium", utmMedium);
-    if (params.get("utm_campaign")) localStorage.setItem("utm_campaign", utmCampaign);
+    if (params.get("utm_source")) localStorage.setItem("utm_source", utmSource || "");
+    if (params.get("utm_medium")) localStorage.setItem("utm_medium", utmMedium || "");
+    if (params.get("utm_campaign")) localStorage.setItem("utm_campaign", utmCampaign || "");
 
     setFormData((prev: any) => ({
       ...prev,

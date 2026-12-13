@@ -138,7 +138,8 @@ const COURSE_NAME_MAP: Record<string, string> = {
 // Next.js: initialBlogs come from the server page (ISR fetch of getAllBlogs)
 // so course article cards render into the initial HTML for crawlers.
 const BlogCourse = ({ initialBlogs = [], initialImageBase = "" } : any = {}) => {
-  const { courseName } = useParams();
+  const { courseName: courseNameParam } = useParams();
+  const courseName = Array.isArray(courseNameParam) ? courseNameParam[0] : courseNameParam;
   const course = courseName?.toUpperCase();
   const [blogs, setBlogs] = useState(initialBlogs);
   const [filteredBlogs, setFilteredBlogs] = useState(() =>

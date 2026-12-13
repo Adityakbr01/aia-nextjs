@@ -1,5 +1,5 @@
 /**
- * @file src/utils/seoTitles.ts
+ * @file src/seo/link-titles.ts
  * @description Central dictionary and resolvers for SEO image titles and link titles
  * across Academy of Internal Audit (AIA).
  */

@@ -1,3 +1,4 @@
+/** Review factories for student stories and testimonials, linked to the Organization as itemReviewed. */
 import type { Review, Thing } from "schema-dts";
 import type { DynamicTestimonial } from "@/seo/types";
 import { SITE_LOGO, SITE_NAME, SITE_ORIGIN, getCanonicalUrl } from "@/seo/site";

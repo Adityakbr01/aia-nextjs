@@ -46,8 +46,8 @@
 //     if (!mapData || !imageUrl) return;
 // 
 //     const container = L.DomUtil.get("map");
-//     if (container && container._leaflet_id) {
-//       container._leaflet_id = null;
+//     if (container && (container as any)._leaflet_id) {
+//       (container as any)._leaflet_id = null;
 //     }
 // 
 //     const makePin = () => {
@@ -94,7 +94,7 @@
 //       },
 //     ).addTo(map);
 
-//     const cluster = L.markerClusterGroup({
+//     const cluster = (L as any).markerClusterGroup({
 //       showCoverageOnHover: false,
 //       spiderfyOnMaxZoom: true,
 //       disableClusteringAtZoom: 6,
@@ -222,10 +222,10 @@
 //         maxWidth,
 //       });
 
-//       marker.on("mouseover", function () {
+//       marker.on("mouseover", function (this: any) {
 //         this.openPopup();
 //       });
-//       marker.on("mouseout", function () {
+//       marker.on("mouseout", function (this: any) {
 //         this.closePopup();
 //       });
 

@@ -1,3 +1,4 @@
+/** FAQPage factory; strips CMS HTML from answers before emitting question/answer entities. */
 import type { Thing } from "schema-dts";
 import type { FaqItem } from "@/seo/types";
 import { getCanonicalUrl } from "@/seo/site";
@@ -23,7 +24,7 @@ export function createFaqSchema(
   return {
     "@type": "FAQPage",
     "@id": `${canonicalUrl}#faq`,
-    mainEntity: faqs.map((f: any) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f?.faq_que || "",
       acceptedAnswer: {

@@ -50,7 +50,10 @@ const SectionHeading = ({
   mobileCenter = false,
 }: SectionHeadingProps) => {
   const isCenter = align == "center";
-  const HeadingTag = (as || (typeof headingLevel === "string" && !headingLevel.startsWith("h") ? headingLevel : `h${headingLevel}`) as ElementType;
+  const HeadingTag = (as ||
+    (typeof headingLevel === "string" && !headingLevel.startsWith("h")
+      ? headingLevel
+      : `h${headingLevel}`)) as ElementType;
   const textAlignment = isCenter
     ? "text-center"
     : mobileCenter

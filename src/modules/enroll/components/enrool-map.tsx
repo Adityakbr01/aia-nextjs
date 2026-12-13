@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/leaflet.markercluster.js";
+import "leaflet.markercluster";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 import React from "react";
@@ -10,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import "../courses/map.css";
+import "../../courses/components/map.css";
 import { BASE_URL, CARTO_BASEMAP_URL } from "@/api/base-url";
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
 
@@ -47,8 +48,10 @@ const EnroolMap = ({ courseCode }: any) => {
   useEffect(() => {
     if (!mapData || !imageUrl) return;
 
-    const container = L.DomUtil.get("map");
-    if (container && container._leaflet_id) container._leaflet_id = null;
+    const container = L.DomUtil.get("map") as
+      | (HTMLElement & { _leaflet_id?: number | null })
+      | undefined;
+    if (container && (container as any)._leaflet_id) (container as any)._leaflet_id = null;
 
     const makePin = () => {
       const svg = `
@@ -91,18 +94,21 @@ const EnroolMap = ({ courseCode }: any) => {
       maxZoom: 20,
       noWrap: false,
       continuousWorld: true,
-    });
-    const origCreateTile = tileLayer.createTile;
-    tileLayer.createTile = function (coords: any, done: any) {
-      const tile = origCreateTile.call(this, coords, done);
-      tile.alt = "World Map Tile";
-      tile.title = "World Map Tile";
+    } as L.TileLayerOptions);
+    const tileLayerWithCreateTile = tileLayer as L.TileLayer & {
+      createTile: (coords: L.Coords, done?: L.DoneCallback) => HTMLElement;
+    };
+    const origCreateTile = tileLayerWithCreateTile.createTile.bind(tileLayer);
+    tileLayerWithCreateTile.createTile = function (coords, done) {
+      const tile = origCreateTile(coords, done) as HTMLImageElement;
+      (tile as any).alt = "World Map Tile";
+      (tile as any).title = "World Map Tile";
       tile.setAttribute("role", "presentation");
       return tile;
     };
     tileLayer.addTo(map);
 
-    const cluster = L.markerClusterGroup({
+    const cluster = (L as any).markerClusterGroup({
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
       disableClusteringAtZoom: 6,
@@ -186,7 +192,7 @@ const EnroolMap = ({ courseCode }: any) => {
       if (!students.length) return;
 
       const firstStudent = students[0];
-      const coords = [firstStudent.lat, firstStudent.lng];
+      const coords: L.LatLngTuple = [firstStudent.lat, firstStudent.lng];
       if (isNaN(coords[0]) || isNaN(coords[1])) return;
 
       const popupHtml = galleryHTML(country, students);
@@ -205,10 +211,10 @@ const EnroolMap = ({ courseCode }: any) => {
       markerOriginalLngs.set(marker, coords[1]);
 
       marker.bindPopup(popupHtml, { minWidth, maxWidth });
-      marker.on("mouseover", function () {
+      marker.on("mouseover", function (this: L.Marker) {
         this.openPopup();
       });
-      marker.on("mouseout", function () {
+      marker.on("mouseout", function (this: L.Marker) {
         this.closePopup();
       });
 
@@ -222,7 +228,9 @@ const EnroolMap = ({ courseCode }: any) => {
       if (bounds.isValid()) map.fitBounds(bounds.pad(0.25), { maxZoom: 4 });
     }
 
-    return () => map.remove();
+    return () => {
+      map.remove();
+    };
   }, [mapData, imageUrl]);
 
   if (isLoading) {

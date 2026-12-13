@@ -435,7 +435,7 @@ export const TestimonialSlider = ({ reviews, className }: any) => {
           rel="preload"
           as="image"
           href={src}
-          fetchpriority="low"
+          fetchPriority="low"
         />
       ))} */}
       {/* Mobile Layout */}

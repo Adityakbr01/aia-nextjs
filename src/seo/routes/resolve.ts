@@ -1,5 +1,10 @@
+/** Route SEO resolver: turns a pathname (+ optional live CRM data) into a complete RouteSeoEntry — static table lookup with breadcrumb/FAQ/review-schema injection, dynamic indexes for blog posts, course blog hubs, CFE practice modules, and passout stories, plus a noindex 404 fallback. Pure function: safe for concurrent ISR requests. */
 import type { Thing } from "schema-dts";
-import type { RouteSeoEntry, SeoDynamicData } from "@/seo/types";
+import type {
+  RouteSeoEntry,
+  SeoDynamicData,
+  StudentStoryRecord,
+} from "@/seo/types";
 import { organizationSchema, websiteSchema } from "@/seo/schema/organization";
 import { createWebPageSchema, createBreadcrumbSchema } from "@/seo/schema/webpage";
 import { createArticleSchema } from "@/seo/schema/article";
@@ -24,7 +29,7 @@ function formatSlugToTitle(slug: string): string {
   return decodeURIComponent(slug)
     .split("-")
     .filter(Boolean)
-    .map((word: any) => {
+    .map((word) => {
       const upper = word.toUpperCase();
       if (["AIA", "CIA", "CFE", "CAMS", "CISA", "CIAC"].includes(upper))
         return upper;
@@ -102,14 +107,7 @@ export function buildDynamicBlogSeo(
  * Constructs production-grade SEO metadata and Schema.org Review graph for a dynamic student passout story.
  */
 export function buildDynamicStudentStorySeo(
-  story: {
-    student_slug: string;
-    student_name: string;
-    student_course?: string;
-    student_story_short_description?: string;
-    student_testimonial?: string;
-    [key: string]: any;
-  },
+  story: StudentStoryRecord,
   path?: string,
 ): RouteSeoEntry {
   const s = story;
@@ -141,7 +139,7 @@ export function buildDynamicStudentStorySeo(
         ],
         canonicalPath,
       ),
-      createStudentReviewSchema(s as any),
+      createStudentReviewSchema(s),
     ],
     isFallback: false,
   };
@@ -166,6 +164,10 @@ export function buildDynamicStudentStorySeo(
  * @param url - Relative route URL or full pathname (e.g. '/cfe-curriculum' or '/blogs/aml-career')
  * @returns Complete `RouteSeoEntry`
  */
+function schemaTypeOf(schema: Thing): unknown {
+  return (schema as unknown as Record<string, unknown>)["@type"];
+}
+
 function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoEntry {
   const path = url.split("?")[0].split("#")[0].replace(/\/$/, "") || "/";
 
@@ -178,7 +180,7 @@ function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoE
     const breadcrumbTrail = ROUTE_BREADCRUMBS[path];
     if (
       breadcrumbTrail &&
-      !schemas.some((s: any) => (s as any)["@type"] === "BreadcrumbList")
+      !schemas.some((s) => schemaTypeOf(s) === "BreadcrumbList")
     ) {
       schemas.push(
         createBreadcrumbSchema(
@@ -195,7 +197,7 @@ function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoE
       if (
         faqs &&
         faqs.length > 0 &&
-        !schemas.some((s: any) => (s as any)["@type"] === "FAQPage")
+        !schemas.some((s) => schemaTypeOf(s) === "FAQPage")
       ) {
         schemas.push(createFaqSchema(faqs, path));
       }
@@ -206,14 +208,14 @@ function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoE
       if (
         testimonials &&
         testimonials.length > 0 &&
-        !schemas.some((s: any) => (s as any)["@type"] === "Review")
+        !schemas.some((s) => schemaTypeOf(s) === "Review")
       ) {
-        testimonials.forEach((t: any) => {
+        testimonials.forEach((t) => {
           if (!t) return;
           schemas.push(createTestimonialReviewSchema(t, path));
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn(`⚠️ [SEO] Testimonial schema injection failed for ${path}:`, err);
     }
 
@@ -259,7 +261,7 @@ function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoE
     const dynamicBlog = dynamic?.blog;
 
     if (dynamicBlog && dynamicBlog.data) {
-      return buildDynamicBlogSeo(dynamicBlog.data as any, dynamicBlog.faq || [], path);
+      return buildDynamicBlogSeo(dynamicBlog.data, dynamicBlog.faq || [], path);
     }
 
     // Graceful fallback if not yet loaded in memory
@@ -327,7 +329,7 @@ function resolveRawSeoForRoute(url: string, dynamic?: SeoDynamicData): RouteSeoE
     const dynamicStory = dynamic?.story;
 
     if (dynamicStory && dynamicStory.data) {
-      return buildDynamicStudentStorySeo(dynamicStory.data as any, path);
+      return buildDynamicStudentStorySeo(dynamicStory.data, path);
     }
 
     const studentName = formatSlugToTitle(slug);

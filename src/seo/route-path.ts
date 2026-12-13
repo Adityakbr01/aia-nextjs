@@ -116,7 +116,7 @@ export function normalizeHtmlInternalLinks(html?: string | null): string {
   if (!html) return html ?? "";
   return html.replace(
     /<a\b([^>]*?)href=(["'])([^"']+)\2([^>]*)>/gi,
-    (match: any, beforeHref: any, quote: any, url: any, afterHref: any) => {
+    (match: string, beforeHref: string, quote: string, url: string, afterHref: string) => {
       const normalized = normalizeInternalUrl(url);
       if (normalized && normalized !== url && (normalized.startsWith("/") || normalized.startsWith("#"))) {
         return `<a${beforeHref}href=${quote}${normalized}${quote}${afterHref}>`;

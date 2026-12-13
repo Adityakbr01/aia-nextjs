@@ -139,6 +139,7 @@ export default function Waves({
     ctxRef.current = canvas.getContext("2d")
 
     function setSize() {
+      if (!canvas || !container) return
       boundingRef.current = container.getBoundingClientRect()
       canvas.width = boundingRef.current.width
       canvas.height = boundingRef.current.height

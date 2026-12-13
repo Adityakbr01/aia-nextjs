@@ -47,10 +47,12 @@ const lazySectionOrder = [
   "faq",
   "trainer",
   "review",
-];
+] as const;
+
+type LazySectionKey = (typeof lazySectionOrder)[number];
 
 const CorporateTraining = () => {
-  const refs = useRef({
+  const refs = useRef<Record<LazySectionKey, { current: HTMLDivElement | null }>>({
     whyAia: { current: null },
     partner: { current: null },
     quote1: { current: null },
@@ -108,7 +110,7 @@ const CorporateTraining = () => {
     const animationFrame = window.requestAnimationFrame(revealNextSection);
     const interval = window.setInterval(revealNextSection, 200);
 
-    resizeObserver?.observe(previousTarget);
+    if (resizeObserver && previousTarget) resizeObserver.observe(previousTarget);
     window.addEventListener("scroll", revealNextSection, { passive: true });
     window.addEventListener("resize", revealNextSection);
 

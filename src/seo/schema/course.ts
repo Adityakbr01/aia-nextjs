@@ -1,3 +1,4 @@
+/** Schema.org Course factory. Offer price / instance dates come from course-data.ts (CMS-owned); omit them rather than inventing values. */
 import type { Thing } from "schema-dts";
 import type { CourseInstance, CourseOffer } from "@/seo/types";
 import { SITE_ORIGIN, getCanonicalUrl } from "@/seo/site";

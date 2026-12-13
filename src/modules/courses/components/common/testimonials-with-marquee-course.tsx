@@ -1,7 +1,7 @@
 "use client";
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { TestimonialCardCourse } from "@/modules/courses/components/common/testimonial-card-course";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router-shim";

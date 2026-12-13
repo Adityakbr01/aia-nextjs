@@ -31,7 +31,7 @@ export async function renderPdfPages(src: any, { scale = 2, onProgress } : any =
 
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas 2D context unavailable");
-    await page.render({ canvasContext: ctx, viewport }).promise;
+    await page.render({ canvas, viewport }).promise;
 
     // Export as PNG data-URL so the flipbook can use a plain <img>.
     pages[i - 1] = canvas.toDataURL("image/png");

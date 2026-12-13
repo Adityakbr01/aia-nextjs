@@ -1,3 +1,4 @@
+/** Packs entities into a single JSON-LD `@graph` so crawlers see one connected entity set per page. */
 import type { Graph, Thing } from "schema-dts";
 
 /**

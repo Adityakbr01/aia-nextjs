@@ -1,3 +1,4 @@
+/** Schema.org Product / SoftwareApplication factories for Google merchant & app rich results. */
 import type { Thing } from "schema-dts";
 import { SITE_LOGO, SITE_NAME, SITE_ORIGIN, getCanonicalUrl } from "@/seo/site";
 

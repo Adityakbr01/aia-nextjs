@@ -2,7 +2,7 @@
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@/lib/router-shim";
 import { TestimonialCardColor } from "@/modules/home/components/home-testimonialcourse";
 export function TestimonialsSectionColor({

@@ -59,11 +59,11 @@ export default function CfeJoinDialog({
     const params = new URLSearchParams(window.location.search);
 
     const utmSource = params.get("utm_source");
-      if (utmSource) localStorage.setItem("utm_source", utmSource);
+      if (utmSource) localStorage.setItem("utm_source", utmSource || "");
     const utmMedium = params.get("utm_medium");
-      if (utmMedium) localStorage.setItem("utm_medium", utmMedium);
+      if (utmMedium) localStorage.setItem("utm_medium", utmMedium || "");
     const utmCampaign = params.get("utm_campaign");
-      if (utmCampaign) localStorage.setItem("utm_campaign", utmCampaign);
+      if (utmCampaign) localStorage.setItem("utm_campaign", utmCampaign || "");
     setFormData({
       ...formData,
       utm_source: localStorage.getItem("utm_source") || "",

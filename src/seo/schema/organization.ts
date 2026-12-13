@@ -1,3 +1,4 @@
+/** Site entity schemas (Organization, LocalBusiness, WebSite) with stable `@id`s every other entity links to. */
 import type { Thing } from "schema-dts";
 import { SITE_LOGO, SITE_NAME, SITE_ORIGIN, SITE_PHONE } from "@/seo/site";
 

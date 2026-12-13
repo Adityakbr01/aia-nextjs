@@ -1,3 +1,4 @@
+/** Static route SEO registry: per-route title/description/keywords/canonical plus each page's base Schema.org entities (Organization, WebPage, Course, ...). Breadcrumb trails and the FAQ-route map live here too; getSeoForRoute (./resolve) enriches entries with live FAQ/Review schemas. Titles/descriptions are the exact indexed copy — do not reword casually. */
 import type { RouteSeoEntry } from "@/seo/types";
 import {
   organizationSchema,

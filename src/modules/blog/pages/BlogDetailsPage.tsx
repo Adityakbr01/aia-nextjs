@@ -567,7 +567,7 @@ const BlogDetails = () => {
                       className="scroll-mt-[120px]"
                     >
                       <HeadingTag
-                        className={`${sizeClasses[HeadingTag]
+                        className={`${sizeClasses[tagName as keyof typeof sizeClasses]
                           } mb-6 text-[#0F3652] ${HeadingTag !== "p" ? "pb-3 border-b" : ""
                           }`}
                       >
