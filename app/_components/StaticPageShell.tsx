@@ -15,15 +15,18 @@ export default async function StaticPageShell({
   path,
   bannerSlug,
   seedPassoutYear = false,
+  extraSeed,
   children,
 }: {
   path: string;
   bannerSlug?: string;
   seedPassoutYear?: boolean;
+  extraSeed?: Array<[unknown[], unknown]>;
   children: React.ReactNode;
 }) {
   const { dynamic, seed } = await loadStaticRouteData(path);
   const seo = getRouteSeo(path, dynamic);
+  if (extraSeed?.length) seed.push(...extraSeed);
 
   if (seedPassoutYear) {
     const yearData = await getAllPassoutStudentsYear();

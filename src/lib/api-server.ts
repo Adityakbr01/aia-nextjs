@@ -74,6 +74,10 @@ export function getAllPassoutStudentsYear() {
   return apiFetch<any>("/api/getAllPassoutStudentsYear", ["alumni"]);
 }
 
+export function getQuestionAnswer() {
+  return apiFetch<any>("/api/getQuestionAnswer", ["flash-card", "questions"]);
+}
+
 export function getAllTestimonials() {
   return apiFetch<any>("/api/getAllTestimonials", ["testimonials"]);
 }

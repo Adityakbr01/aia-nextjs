@@ -713,9 +713,9 @@ export default function HomeHero({ slug, bottombar = false }: any) {
 
       {slug === "home" && (
         <div className="bg-[#0F3652] px-4 py-3">
-          <p className="mx-auto max-w-5xl text-center text-sm font-bold leading-snug text-white sm:text-lg md:text-xl">
+          <h1 className="mx-auto max-w-5xl text-center text-sm font-bold leading-snug text-white sm:text-lg md:text-xl">
             CIA, CFE, CAMS &amp; CISA Certification Training
-          </p>
+          </h1>
         </div>
       )}
     </>

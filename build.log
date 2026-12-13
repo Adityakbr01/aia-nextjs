@@ -1,19 +1,19 @@
 $ next build
 ▲ Next.js 16.5.1 (Turbopack)
-✓ Running next.config.ts took 278ms
+✓ Running next.config.ts took 31ms
 - Experiments (use with caution):
   ✓ agentFeedback
 
   Creating an optimized production build ...
-✓ Compiled successfully in 28.8s
+✓ Compiled successfully in 4.6s
   Running TypeScript ...
-  Finished TypeScript in 53s ...
+  Finished TypeScript in 2.4s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/93) ...
   Generating static pages using 11 workers (23/93) 
   Generating static pages using 11 workers (46/93) 
   Generating static pages using 11 workers (69/93) 
-✓ Generating static pages using 11 workers (93/93) in 5.9s
+✓ Generating static pages using 11 workers (93/93) in 5.5s
   Finalizing page optimization ...
 
 Route (app)                                Revalidate  Expire

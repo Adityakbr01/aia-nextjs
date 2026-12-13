@@ -1,6 +1,5 @@
 "use client";
-import { lazy, Suspense } from "react";
-import { useSearchParams } from "@/lib/router-shim";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 // react-pageflip + page-flip are sizeable libs only used on this route, so
 // code-split them (the route itself is already lazy-loaded in App.jsx).
@@ -14,8 +13,13 @@ const FlipBook = lazy(() => import("@/modules/aia-times/components/flipbook/Flip
  * instead of taking the full viewport.
  */
 export default function FlipbookSection({ isPopup = false }: any) {
-  const searchParams = useSearchParams();
-  const pdfUrl = searchParams.get("pdf") || "/AIA_Times_Volume_3_Nov_2026.pdf";
+  // Read ?pdf= on the client only: useSearchParams() would CSR-bailout this
+  // section out of the prerendered HTML (taking the <h1> with it).
+  const [pdfUrl, setPdfUrl] = useState("/AIA_Times_Volume_3_Nov_2026.pdf");
+  useEffect(() => {
+    const pdf = new URLSearchParams(window.location.search).get("pdf");
+    if (pdf) setPdfUrl(pdf);
+  }, []);
 
   return (
     <>

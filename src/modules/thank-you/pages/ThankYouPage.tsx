@@ -10,7 +10,9 @@ import {
 const ThankYou = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [source, setSource] = useState<any>(null);
+  // Default "/" so the full thank-you content (incl. <h1>) server-renders;
+  // the effect below resolves the real source page on mount.
+  const [source, setSource] = useState<any>("/");
   const isLeavingRef = useRef(false);
 
   useEffect(() => {

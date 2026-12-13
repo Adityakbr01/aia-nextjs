@@ -14,7 +14,7 @@
  * `useParams()` destructuring in legacy components returns the same keys.
  */
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
 import {
   useRouter,
@@ -108,12 +108,20 @@ export function useNavigate(): NavigateFunction {
 
 export function useLocation() {
   const pathname = usePathname() || "/";
-  const searchParams = useNextSearchParams();
-  const search = searchParams?.toString() ? `?${searchParams.toString()}` : "";
+  // Deliberately NOT built on `useSearchParams()`: that hook forces a CSR
+  // bailout during static prerendering, which silently dropped whole
+  // sections (e.g. course "About" blocks with their <h1>) from the initial
+  // HTML. Pathname is SSR-safe via usePathname; search/hash sync on mount.
+  const [search, setSearch] = useState("");
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    setSearch(window.location.search);
+    setHash(window.location.hash);
+  }, [pathname]);
   return {
     pathname,
     search,
-    hash: typeof window !== "undefined" ? window.location.hash : "",
+    hash,
     state: null as { from?: string } | null,
     key: pathname,
   };
