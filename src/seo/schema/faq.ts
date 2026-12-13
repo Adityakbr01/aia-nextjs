@@ -17,7 +17,7 @@ import { getCanonicalUrl } from "@/seo/site";
  * @returns Type-safe Schema.org FAQPage as `Thing`
  */
 export function createFaqSchema(
-  faqs: Array<{ faq_que: string; faq_ans: string }>,
+  faqs: FaqItem[],
   canonicalPath: string,
 ): Thing {
   const canonicalUrl = getCanonicalUrl(canonicalPath);

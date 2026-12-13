@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import "../courses/map.css";
+import "../../courses/components/map.css";
 import { BASE_URL, IMAGE_PATH, CARTO_BASEMAP_URL } from "@/api/base-url";
 
 const MAX_PHOTOS = 6;

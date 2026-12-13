@@ -4,8 +4,12 @@ import { SITE_ORIGIN } from "@/seo/site";
 /**
  * Generated robots.txt. Rules mirror the production `public/robots.txt` from
  * the Vite site; the sitemap pointer stays at the canonical backend-owned
- * URL `https://aia.in.net/sitemap.xml` (project rule: Laravel/CRM owns
- * sitemap data — see app/sitemap.ts, which renders only Laravel API data).
+ * URL `https://aia.in.net/sitemap.xml`.
+ *
+ * PERMANENT RULE: the sitemap is owned and served server-side by the
+ * Laravel/CRM backend only. This frontend must NOT generate, fetch, or serve
+ * `sitemap.xml` (no `app/sitemap.ts`, no `getSitemap`) — see AGENTS.md
+ * "Sitemap Ownership" and README "Sitemap: server-side pass-through".
  */
 export default function robots(): MetadataRoute.Robots {
   return {

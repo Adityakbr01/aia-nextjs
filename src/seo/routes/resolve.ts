@@ -15,7 +15,6 @@ import {
 } from "@/seo/schema/review";
 import { DEFAULT_AUTHOR, DEFAULT_PUBLISHER, SITE_NAME } from "@/seo/site";
 import {
-  COURSE_SCHEMAS,
   ROUTE_BREADCRUMBS,
   ROUTE_FAQ_MAP,
   ROUTE_SEO,

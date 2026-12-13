@@ -2,7 +2,7 @@
  * Site-wide SEO constants — the single source of truth for brand identity,
  * the canonical origin, and canonical URL derivation.
  *
- * Every canonical link, Open Graph URL, sitemap entry, and Schema.org
+ * Every canonical link, Open Graph URL, and Schema.org
  * `@id` is derived from here, so URLs can never drift between
  * http/https, trailing-slash, or www/non-www variants (a classic cause of
  * duplicate-content and split-authority problems).
