@@ -1,0 +1,189 @@
+Options -Indexes -MultiViews
+
+# ----------------------------------------------------------------------
+# | MIME Types (Apache mod_mime for cPanel / LiteSpeed / Apache)       |
+# ----------------------------------------------------------------------
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType text/javascript .js .mjs
+    AddType text/css .css
+    AddType image/svg+xml .svg
+    AddType application/json .json .ld+json
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType font/ttf .ttf
+    AddType image/webp .webp
+    AddType image/avif .avif
+    AddType application/manifest+json .webmanifest
+    AddType application/xml .xml
+    AddType text/plain .txt
+    RemoveType .gz
+    AddEncoding gzip .gz
+</IfModule>
+
+<IfModule mod_dir.c>
+    DirectorySlash Off
+    DirectoryIndex index.html
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Canonical HTTPS & Non-WWW (Single 301 Redirect)
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.aia\.in\.net$ [NC]
+RewriteRule ^ https://aia.in.net%{REQUEST_URI} [R=301,L]
+
+# 2. Canonicalize backend-owned SEO files without sending them through the SPA.
+# Laravel publishes sitemap.xml; Apache must never redirect it to another sitemap
+# type or replace it with index.html. Keep sitemap_index.xml as a valid legacy
+# endpoint if the backend still publishes it.
+RewriteRule ^(sitemap(?:_index)?\.xml)/$ /$1 [R=301,L,NC]
+RewriteRule ^(sitemap(?:_index)?\.xml)$ - [L,NC]
+RewriteRule ^robots\.txt/$ /robots.txt [R=301,L,NC]
+RewriteRule ^robots\.txt$ - [L,NC]
+
+# 3. Universal Trailing Slash Stripping (Strict NO Trailing Slash Policy)
+# Strips trailing slash from any URL (except root '/' and backend API calls)
+RewriteCond %{REQUEST_URI} !^/webapi/ [NC]
+RewriteCond %{REQUEST_URI} !^/api/ [NC]
+RewriteCond %{REQUEST_URI} ^/(.+)/+$
+RewriteRule ^(.+)/+$ /$1 [R=301,L]
+
+# 4. Legacy 301 Redirects to Canonical Non-Slash URLs
+RewriteRule ^about-us/?$ /about-aia [R=301,L,NC]
+RewriteRule ^contact-us/?$ /contact [R=301,L,NC]
+RewriteRule ^corporate-training/cams/?$ /cams [R=301,L,NC]
+RewriteRule ^(our-passouts|passed-out)(/.*)?$ /alumni-network [R=301,L,NC]
+
+# 5. Serve Pre-compressed Gzip Assets (when supported)
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_URI} !\.gz$ [NC]
+RewriteCond %{REQUEST_FILENAME}\.gz -s
+RewriteRule ^(.+)$ $1.gz [L]
+
+# 6. Serve SSG Pre-rendered Static HTML or SPA Fallback
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f [OR]
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+?)/?$ /$1/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/webapi/ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+</IfModule>
+
+# 7. Security Headers & Static asset caching for Apache / cPanel / LiteSpeed
+<IfModule mod_headers.c>
+    # 0. Block indexing of API endpoints, search queries, and placeholder templates
+    <IfModule mod_setenvif.c>
+        SetEnvIfNoCase Request_URI "^/webapi/" NOINDEX_CRAWL
+        SetEnvIfNoCase Request_URI "^/api/" NOINDEX_CRAWL
+        SetEnvIfNoCase Query_String "(^|&)s=" NOINDEX_CRAWL
+        SetEnvIfNoCase Query_String "search_term_string" NOINDEX_CRAWL
+        SetEnvIfNoCase Request_URI "search_term_string" NOINDEX_CRAWL
+
+        # Public website images are crawlable/indexable by Googlebot.
+        # Student photos (student_images/) are deliberately NOT exempted here.
+        SetEnvIfNoCase Request_URI "^/webapi/public/assets/images/" !NOINDEX_CRAWL
+        SetEnvIfNoCase Request_URI "^/webapi/public/assets/images/student_images/" NOINDEX_CRAWL
+
+        Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_CRAWL
+    </IfModule>
+
+    # 1. Prevent Clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # 2. Enforce HSTS (Strict-Transport-Security for 1 year)
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    # 3. Secure Referrer Policy (protect path leakage to cross-origin destinations)
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # 4. Prevent MIME-Type Sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # 5. Feature & Permissions Policy (Restricts device features from unauthorized cross-origin frames)
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # 6. Legacy XSS Filter Protection
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Hashed Vite bundles are content-addressed, so they can be cached for a year.
+    # sw.js / workbox-*.js are excluded here and handled by the revalidate block below.
+    <FilesMatch "^(?!sw\.js(\.gz)?$)(?!workbox-).*\.(js|mjs|css|woff2|woff|ttf|otf|eot)(\.gz)?$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    # Service worker + Workbox runtime must always revalidate after a deploy.
+    <FilesMatch "^(sw\.js|workbox-.*\.js)(\.gz)?$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    # Public images are NOT content-hashed (e.g. /images/hero/*.webp),
+    # so 30 days instead of immutable 1 year to avoid stale files after replacement.
+    <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico)(\.gz)?$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # HTML/manifest: browsers revalidate, edge/CDN (Cloudflare/nginx/Varnish)
+    # may cache for 10 minutes to cut TTFB. X-Accel-Expires is intentionally removed.
+    <FilesMatch "\.(html|webmanifest)(\.gz)?$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header unset Pragma
+        Header unset Expires
+        Header unset X-Accel-Expires
+    </FilesMatch>
+
+    # API JSON and non-sitemap XML must not be edge-cached.
+    <FilesMatch "^(?!sitemap(?:_index)?\.xml$).*\.(json|xml)(\.gz)?$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    # Laravel owns the sitemap content. Short public caching reduces repeated
+    # backend work while allowing CRM-triggered updates to become visible quickly.
+    <FilesMatch "^sitemap(?:_index)?\.xml$">
+        Header always set Content-Type "application/xml; charset=utf-8"
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+
+    <FilesMatch "^robots\.txt$">
+        Header always set Content-Type "text/plain; charset=utf-8"
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+
+    # Precompressed responses still need to vary by Accept-Encoding.
+    <FilesMatch "\.(js|mjs|css|html|webmanifest|json|xml|svg)\.gz$">
+        Header set Vary "Accept-Encoding"
+    </FilesMatch>
+</IfModule>
+
+# Fallback for hosts where mod_headers is unavailable.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/avif "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# 8. Compression: Brotli when available, otherwise gzip.
+# Fonts (woff/woff2) are already compressed and are intentionally not re-compressed.
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/ld+json application/manifest+json application/xml application/rss+xml image/svg+xml
+</IfModule>
+
+<IfModule !mod_brotli.c>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/ld+json application/manifest+json application/xml application/rss+xml image/svg+xml
+    </IfModule>
+</IfModule>

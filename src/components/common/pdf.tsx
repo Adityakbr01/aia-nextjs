@@ -1,0 +1,325 @@
+"use client";
+import { IMAGE_PATH } from "@/api/base-url";
+import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import PdfJoinDialog from "@/components/common/PdfForm";
+import OptimizedImage from "@/components/common/optmized-image";
+
+const STATIC_REVIEWS = [
+  { id: 1, image: "/pdf/1.webp", alt: "Brochure image" },
+  { id: 2, image: "/pdf/2.webp", alt: "Brochure image" },
+  { id: 3, image: "/pdf/3.webp", alt: "Brochure image" },
+  { id: 4, image: "/pdf/4.webp", alt: "Brochure image" },
+  { id: 5, image: "/pdf/5.webp", alt: "Brochure image" },
+  { id: 6, image: "/pdf/6.webp", alt: "Brochure image" },
+  { id: 7, image: "/pdf/7.webp", alt: "Brochure image" },
+  { id: 8, image: "/pdf/8.webp", alt: "Brochure image" },
+  { id: 9, image: "/pdf/9.webp", alt: "Brochure image" },
+  { id: 10, image: "/pdf/10.webp", alt: "Brochure image" },
+  { id: 11, image: "/pdf/11.webp", alt: "Brochure image" },
+  { id: 12, image: "/pdf/12.webp", alt: "Brochure image" },
+  { id: 13, image: "/pdf/13.webp", alt: "Brochure image" },
+  { id: 14, image: "/pdf/14.webp", alt: "Brochure image" },
+  { id: 15, image: "/pdf/15.webp", alt: "Brochure image" },
+  { id: 16, image: "/pdf/16.webp", alt: "Brochure image" },
+  { id: 17, image: "/pdf/17.webp", alt: "Brochure image" },
+  { id: 18, image: "/pdf/18.webp", alt: "Brochure image" },
+  { id: 19, image: "/pdf/19.webp", alt: "Brochure image" },
+  { id: 20, image: "/pdf/20.webp", alt: "Brochure image" },
+  { id: 21, image: "/pdf/21.webp", alt: "Brochure image" },
+];
+
+const pdfImageUrl = (image: any) =>
+  `${IMAGE_PATH}${image.startsWith("/") ? image : `/${image}`}`;
+
+export const TestimonialSlider = ({ reviews, className }: any) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState("right");
+
+  const activeReview = reviews[currentIndex];
+  const activeImageUrl = activeReview ? pdfImageUrl(activeReview.image) : "";
+
+  const goTo = useCallback((newIndex: any, dir: any) => {
+    setDirection(dir);
+    setCurrentIndex(newIndex);
+  }, []);
+
+  const imageVariants = {
+    enter: (d: any) => ({ x: d === "right" ? "100%" : "-100%", opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (d: any) => ({ x: d === "right" ? "-100%" : "100%", opacity: 0 }),
+  };
+  const ease: [number, number, number, number] = [0.4, 0, 0.2, 1];
+
+  const thumbContainerRef = useRef<any>(null);
+  const thumbRefs = useRef<any[]>([]);
+
+  useEffect(() => {
+    const container = thumbContainerRef.current;
+    const activeEl = thumbRefs.current[currentIndex];
+
+    if (!container || !activeEl) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const activeRect = activeEl.getBoundingClientRect();
+
+    const offset =
+      activeRect.left -
+      containerRect.left -
+      containerRect.width / 2 +
+      activeRect.width / 2;
+
+    container.scrollTo({
+      left: container.scrollLeft + offset,
+      behavior: "smooth",
+    });
+  }, [currentIndex]);
+
+  const goNext = useCallback(() => {
+    setDirection("right");
+    setCurrentIndex((prev: any) => (prev < reviews.length - 1 ? prev + 1 : prev));
+  }, [reviews.length]);
+
+  const goPrev = useCallback(() => {
+    setDirection("left");
+    setCurrentIndex((prev: any) => (prev > 0 ? prev - 1 : prev));
+  }, [reviews.length]);
+
+  const handleThumbClick = useCallback(
+    (index: any) => {
+      if (index === currentIndex) return;
+
+      const dir = index > currentIndex ? "right" : "left";
+      goTo(index, dir);
+    },
+    [currentIndex, goTo],
+  );
+
+  const isFirst = currentIndex === 0;
+  const isLast = currentIndex === reviews.length - 1;
+
+  return (
+    <div className={cn("relative w-full text-foreground ", className)}>
+      <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 items-center">
+        <div className="relative w-full aspect-3/4 md:aspect-4/5 lg:aspect-4/5 xl:h-full overflow-hidden">
+          <AnimatePresence initial={false} custom={direction}>
+            <motion.img
+              key={currentIndex}
+              src={activeImageUrl}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              data-original-src={activeImageUrl}
+              alt={activeReview.alt}
+              title={activeReview.title || activeReview.alt}
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
+              custom={direction}
+              variants={imageVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0, ease }}
+              className="absolute inset-0 w-full h-[75%] object-contain"
+            />
+          </AnimatePresence>
+          <div className="md:h-[25%] pt-1 bottom-0 absolute flex flex-col gap-1 md:gap-5 items-center w-full bg-p ink-500">
+            <div className="relative h-full w-full overflow-hidden flex justify-center">
+              <div
+                ref={thumbContainerRef}
+                className="flex flex-nowrap overflow-x-auto overflow-y-hidden gap-4 md:gap-6 scroll-smooth no-scrollbar px-10 w-[50%] md:w-[65%] p-2"
+              >
+                {reviews.map((review: any, idx: any) => (
+                  <button
+                    ref={(el: any) => (thumbRefs.current[idx] = el)}
+                    key={review.id}
+                    onClick={() => handleThumbClick(idx)}
+                    className={cn(
+                      "relative w-10 cursor-pointer h-14 md:w-28 md:h-36 rounded-lg overflow-hidden transition-all duration-300 ring-2 ring-offset-2 focus:outline-none shrink-0",
+                      currentIndex === idx
+                        ? "ring-primary scale-105 opacity-100 shadow-lg"
+                        : "ring-transparent opacity-50 hover:opacity-80 scale-100",
+                    )}
+                  >
+                    <OptimizedImage
+                      src={pdfImageUrl(review.image)}
+                      alt={review.alt}
+                      title={review.title || review.alt}
+                      className="w-full h-full"
+                      imageKind="pdf"
+                      width={112}
+                      height={144}
+                      sizes="112px"
+                      loading="lazy"
+                    />
+
+                    {currentIndex === idx && (
+                      <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
+                        <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={goPrev}
+                disabled={isFirst}
+                className="absolute left-[10%] top-1/2 -translate-y-1/2 z-20 text-white p-2 rounded-full cursor-pointer"
+              >
+                <ChevronLeft
+                  className={`size-4 md:size-7 ${isFirst ? "text-gray-500 cursor-not-allowed" : "text-white cursor-pointer"}`}
+                />
+              </button>
+
+              <button
+                onClick={goNext}
+                disabled={isLast}
+                className="absolute right-[10%] top-1/2 -translate-y-1/2 z-20 text-white p-2 rounded-full cursor-pointer"
+              >
+                <ChevronRight
+                  className={`size-4 md:size-7 ${isLast ? "text-gray-500 cursor-not-allowed" : "text-white cursor-pointer"}`}
+                />
+              </button>
+            </div>
+            {/* add */}
+            <PdfJoinDialog
+              course="Download Broucher"
+              buttonlabel="Download Complete Profile"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-center">
+          <div className="text-white py-2">
+            <div className="text-center">
+              <h2 className="text-2xl md:text-5xl font-bold text-transparent bg-clip-text bg-linear-to-r from-white via-[#F3831C] to-[#F3831C] italic block mt-2">
+                Know Your Trainer
+              </h2>
+              <p className="text-[1rem] md:text-2xl mb-4 font-bold">
+                Not Just a Trainer, But Your Success Coach
+              </p>
+            </div>
+
+            <div className="space-y-2 leading-relaxed text-justify text-sm">
+              <p>
+                <span className="font-bold">Puneet Garg</span> is a globally
+                certified audit leader with{" "}
+                <span className="font-bold"> over 22 years of experience </span>{" "}
+                across internal audit, risk management, compliance, forensics,
+                and finance . Holding prestigious credentials including{" "}
+                <span className="font-bold"> CA, CS, CIA, CAMS, CISA, and CFE</span>,
+                he brings deep technical expertise and practical insight to his
+                role as a mentor and industry expert.
+              </p>
+
+              <p>
+                Over the course of his career, he has worked with leading
+                multinational organizations such as{" "}
+                <span className="font-bold">
+                  {" "}
+                  Samsung, Hyundai, Panasonic, and Alchemist and has served as
+                  the Head of Internal Audit at DCM Shriram Industries Ltd.
+                </span>
+                , where he led enterprise-wide audit, risk, and control
+                initiatives. His strong foundation in corporate governance,
+                internal controls, and fraud investigation has established him
+                as a trusted authority within the audit and compliance
+                ecosystem.
+              </p>
+
+              <p className="mb-5">
+                Driven by a genuine passion for teaching, he has{" "}
+                <span className="font-bold">
+                  {" "}
+                  mentored and trained 2,000+ aspirants
+                </span>
+                , helping them build successful careers and confidently master
+                complex certifications themselves first.{" "}
+                <span className="font-bold">
+                  {" "}
+                  At the Academy of Internal Audit (AIA), he is known for
+                  simplifying challenging concepts{" "}
+                </span>{" "}
+                through real-world examples, practical case discussions, and
+                engaging teaching methods that learners consistently value. In
+                addition to individual mentoring,
+                <span className="font-bold">
+                  {" "}
+                  he has conducted specialized training programs for corporate
+                  teams, regulatory bodies, and investigative agencies.
+                </span>
+              </p>
+
+              <div className="border-2 shadow-lg backdrop-blur-2xl shadow-[#F3831C]/80 border-white rounded-lg p-2 mb-5">
+                <p className="font-bold italic">
+                  He has also served as an authorized trainer with the NSE
+                  Academy, contributing to the professional development of
+                  finance and audit professionals across India.
+                </p>
+              </div>
+
+              <div className="border-2 shadow-lg backdrop-blur-2xl shadow-[#F3831C]/80 border-white rounded-lg p-2 mb-5">
+                <p className="font-bold italic">
+                  He is now an authorized trainer with ISACA, further
+                  strengthening his contribution to the professional development
+                  of audit, risk, and information security professionals.
+                </p>
+              </div>
+
+
+              <div className="border-2  shadow-lg shadow-[#F3831C]/80 border-white rounded-lg p-2 ">
+                <p className="  italic">
+                  In recognition of his impact on ethical leadership and
+                  capability building in the profession,{" "}
+                  <a
+                    href="https://www.ceoinsightsindia.com/leader/puneet-garg-equipping-audit-compliance-professionals-to-lead-with-integrity-impact-cid-9846.html"
+                    title="Puneet Garg – CEO Insights Leadership Profile"
+                    target="_blank"
+                    className="font-bold text-[#F3831C]"
+                    rel="noreferrer"
+                  >
+                    CEO Insights India
+                  </a>{" "}
+                  <span className="font-bold">featured him</span> among the{" "}
+                  <span className="font-bold">
+                    Top 10 Impactful Business Leaders in India.
+                  </span>
+                </p>
+              </div>
+              <div className="mt-5">
+                <OptimizedImage
+                  src={`${IMAGE_PATH}/message_about.webp`}
+                  alt="Student Testimonials"
+                  title="Student Testimonials"
+                  className="w-full rounded-lg"
+                  loading="lazy"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Pdf = ({ brochureTitle = "Academy of Internal Audit Brochure" }: any) => {
+  const reviews = React.useMemo(() => {
+    return STATIC_REVIEWS.map((review: any, idx: any) => ({
+      ...review,
+      title: idx === 0 ? brochureTitle : review.alt,
+    }));
+  }, [brochureTitle]);
+
+  return (
+    <div className="w-full bg-linear-to-r from-slate-700 via-slate-600 to-blue-950 px-4 sm:px-6 lg:px-8 bg-white py-5">
+      <div className="max-w-7xl mx-auto">
+        <TestimonialSlider reviews={reviews} />
+      </div>
+    </div>
+  );
+};
+
+export default Pdf;

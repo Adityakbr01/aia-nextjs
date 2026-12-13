@@ -1,0 +1,16 @@
+"use client";
+export { default as AiaTimesBanner } from "@/modules/aia-times/components/aia-times-banner";
+export { default as AiaTimesBlogSection } from "@/modules/aia-times/components/aia-times-blog-section";
+export { default as AiaTimesContactSection } from "@/modules/aia-times/components/aia-times-contact-section";
+export { default as AiaTimesFaq } from "@/modules/aia-times/components/aia-times-faq";
+export { default as AiaTimesSubscribeSection } from "@/modules/aia-times/components/aia-times-subscribe-section";
+export { default as ConversationsSection } from "@/modules/aia-times/components/conversations-section";
+export { default as FlipbookSection } from "@/modules/aia-times/components/flipbook-section";
+export { default as FloatingSubscribeButton } from "@/modules/aia-times/components/floating-subscribe-button";
+export { default as IntroSection } from "@/modules/aia-times/components/intro-section";
+export { default as IssueDetailsSection } from "@/modules/aia-times/components/issue-details-section";
+export { default as IssueShelf } from "@/modules/aia-times/components/issue-shelf";
+export { default as PrMediaSection } from "@/modules/aia-times/components/pr-media-section";
+export { default as TeamSection } from "@/modules/aia-times/components/team-section";
+export { default as WhatsNewSection } from "@/modules/aia-times/components/whats-new-section";
+export { magazineIssues } from "@/modules/aia-times/aia-times.constants";

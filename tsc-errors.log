@@ -1,0 +1,276 @@
+app/_components/DeferredWidgets.tsx(78,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+app/_components/DeferredWidgets.tsx(123,24): error TS2322: Type '{ position: string; richColors: true; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'position' does not exist on type 'IntrinsicAttributes'.
+app/api/revalidate/route.ts(41,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+app/api/revalidate/route.ts(47,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+app/sitemap.ts(33,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+app/sitemap.ts(49,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/api/testimonials.ts(28,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/api/testimonials.ts(64,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/api/testimonials.ts(112,14): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/api/testimonials.ts(114,16): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/api/testimonials.ts(119,16): error TS2483: The left-hand side of a 'for...of' statement cannot use a type annotation.
+src/components/about/about-review.tsx(7,31): error TS7016: Could not find a declaration file for module 'react-lazy-load-image-component'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-lazy-load-image-component/build/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/react-lazy-load-image-component` if it exists or add a new declaration (.d.ts) file containing `declare module 'react-lazy-load-image-component';`
+src/components/about/about-review.tsx(78,19): error TS2322: Type '(options?: RefetchOptions | undefined) => Promise<QueryObserverResult<any, Error>>' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Types of parameters 'options' and 'event' are incompatible.
+    Type 'MouseEvent<HTMLButtonElement, MouseEvent>' has no properties in common with type 'RefetchOptions'.
+src/components/aia-times/flipbook-section.tsx(18,31): error TS2339: Property 'get' does not exist on type '[string, string]'.
+src/components/aia-times/flipbook/FlipBook.tsx(252,16): error TS2739: Type '{ children: Element[]; ref: RefObject<any>; width: number; height: number; size: "stretch"; minWidth: number; maxWidth: number; minHeight: number; maxHeight: number; autoSize: true; ... 13 more ...; onChangeState: (e: any) => void; }' is missing the following properties from type 'IProps': style, startPage, swipeDistance, showPageCorners, disableFlipByClick
+src/components/aia-times/flipbook/PdfRenderer.ts(33,25): error TS2322: Type 'CanvasRenderingContext2D | null' is not assignable to type 'CanvasRenderingContext2D | undefined'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D | undefined'.
+src/components/cams-free-resource/cams-flash-card.tsx(80,24): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; }'.
+src/components/cfe-free-resource/free-resource-flash-card.tsx(78,24): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; }'.
+src/components/cfe-free-resource/free-resource-review.tsx(7,31): error TS7016: Could not find a declaration file for module 'react-lazy-load-image-component'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-lazy-load-image-component/build/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/react-lazy-load-image-component` if it exists or add a new declaration (.d.ts) file containing `declare module 'react-lazy-load-image-component';`
+src/components/cfe-free-resource/free-resource-review.tsx(95,19): error TS2322: Type '(options?: RefetchOptions | undefined) => Promise<QueryObserverResult<any, Error>>' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Types of parameters 'options' and 'event' are incompatible.
+    Type 'MouseEvent<HTMLButtonElement, MouseEvent>' has no properties in common with type 'RefetchOptions'.
+src/components/cia-free-resource/cia-flash-card.tsx(86,24): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; 5: { ...; }; }'.
+src/components/cisa-free-resource/cisa-flash-card.tsx(52,9): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; 5: { ...; }; }'.
+src/components/cisa-free-resource/cisa-flash-card.tsx(58,12): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; 5: { ...; }; }'.
+src/components/cisa-free-resource/cisa-flash-card.tsx(105,21): error TS7053: Element implicitly has an 'any' type because expression of type 'number' can't be used to index type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; 5: { ...; }; }'.
+  No index signature with a parameter of type 'number' was found on type '{ 1: { id: number; number: string; title: string; icon: string; }; 2: { id: number; number: string; title: string; icon: string; }; 3: { id: number; number: string; title: string; icon: string; }; 4: { id: number; number: string; title: string; icon: string; }; 5: { ...; }; }'.
+src/components/cisa-free-resource/cisa-practice-questions.tsx(83,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ "CISA-1": string; "CISA-2": string; "CISA-3": string; "CISA-4": string; "CISA-5": string; }'.
+src/components/common/CamsRoadmapDialog.tsx(47,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/CamsRoadmapDialog.tsx(50,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/CamsRoadmapDialog.tsx(53,46): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/CfeRoadmapDialog.tsx(47,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/CfeRoadmapDialog.tsx(50,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/CfeRoadmapDialog.tsx(53,46): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/course-review.tsx(62,20): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; "CIA Part 1": string; "CIA Part 2": string; "CIA Part 3": string; CIAC: string; }'.
+src/components/common/course-review.tsx(63,26): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; "CIA Part 1": string; "CIA Part 2": string; "CIA Part 3": string; CIAC: string; }'.
+src/components/common/pdf.tsx(123,42): error TS2322: Type 'number[]' is not assignable to type 'Easing | Easing[] | undefined'.
+  Type 'number[]' is not assignable to type 'EasingFunction | Easing[]'.
+    Type 'number[]' is not assignable to type 'Easing[]'.
+      Type 'number' is not assignable to type 'Easing'.
+src/components/common/PdfForm.tsx(19,5): error TS7034: Variable 'referralCache' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/common/PdfForm.tsx(20,5): error TS7034: Variable 'referralFetchPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/common/PdfForm.tsx(54,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/PdfForm.tsx(57,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/PdfForm.tsx(60,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/common/PdfForm.tsx(72,11): error TS7005: Variable 'referralCache' implicitly has an 'any' type.
+src/components/common/PdfForm.tsx(75,11): error TS7005: Variable 'referralFetchPromise' implicitly has an 'any' type.
+src/components/common/PdfForm.tsx(150,11): error TS2353: Object literal may only specify known properties, and 'reffered_from' does not exist in type 'SetStateAction<{ userName: string; userMobile: string; userEmail: string; userLocation: string; userMessage: string; referred_from: string; userType: any; userCourse: any; utm_source: string; utm_medium: string; utm_campaign: string; }>'.
+src/components/common/pop-up.tsx(119,57): error TS2322: Type '{ children: Element; open: boolean; onOpenChange: (isOpen: any) => void; className: string; }' is not assignable to type 'IntrinsicAttributes & DialogProps'.
+  Property 'className' does not exist on type 'IntrinsicAttributes & DialogProps'.
+src/components/common/suspense-loader.tsx(3,23): error TS7016: Could not find a declaration file for module 'nprogress'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/nprogress/nprogress.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/nprogress` if it exists or add a new declaration (.d.ts) file containing `declare module 'nprogress';`
+src/components/common/whatsapp-carosal.tsx(586,11): error TS2322: Type '{ key: string; rel: string; as: string; href: any; fetchpriority: string; }' is not assignable to type 'DetailedHTMLProps<LinkHTMLAttributes<HTMLLinkElement>, HTMLLinkElement>'.
+  Property 'fetchpriority' does not exist on type 'DetailedHTMLProps<LinkHTMLAttributes<HTMLLinkElement>, HTMLLinkElement>'. Did you mean 'fetchPriority'?
+src/components/common/whatsapp-carosal.tsx(652,46): error TS2322: Type 'number[]' is not assignable to type 'Easing | Easing[] | undefined'.
+  Type 'number[]' is not assignable to type 'EasingFunction | Easing[]'.
+    Type 'number[]' is not assignable to type 'Easing[]'.
+      Type 'number' is not assignable to type 'Easing'.
+src/components/common/whatsapp-carosal.tsx(762,13): error TS7034: Variable 'image_url' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/common/whatsapp-carosal.tsx(764,16): error TS7005: Variable 'image_url' implicitly has an 'any' type.
+src/components/contact/contact-hero.tsx(10,5): error TS7034: Variable 'referralCache' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/contact/contact-hero.tsx(11,5): error TS7034: Variable 'referralFetchPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/contact/contact-hero.tsx(38,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/contact/contact-hero.tsx(41,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/contact/contact-hero.tsx(44,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/contact/contact-hero.tsx(56,11): error TS7005: Variable 'referralCache' implicitly has an 'any' type.
+src/components/contact/contact-hero.tsx(60,11): error TS7005: Variable 'referralFetchPromise' implicitly has an 'any' type.
+src/components/contact/contact-hero.tsx(135,21): error TS2345: Argument of type '{ userName: string; userEmail: string; userMobile: string; userWhatsapp: string; userLocation: string; userCourse: string; referred_from: string; userMessage: string; userType: string; }' is not assignable to parameter of type 'SetStateAction<{ userName: string; userEmail: string; userMobile: string; userWhatsapp: string; userLocation: string; userCourse: string; referred_from: string; userMessage: string; userType: string; utm_source: string; utm_medium: string; utm_campaign: string; }>'.
+  Type '{ userName: string; userEmail: string; userMobile: string; userWhatsapp: string; userLocation: string; userCourse: string; referred_from: string; userMessage: string; userType: string; }' is missing the following properties from type '{ userName: string; userEmail: string; userMobile: string; userWhatsapp: string; userLocation: string; userCourse: string; referred_from: string; userMessage: string; userType: string; utm_source: string; utm_medium: string; utm_campaign: string; }': utm_source, utm_medium, utm_campaign
+src/components/contact/contact-hero.tsx(402,21): error TS2322: Type 'string' is not assignable to type 'number'.
+src/components/contact/contact-map.tsx(3,15): error TS7016: Could not find a declaration file for module 'leaflet'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/leaflet/dist/leaflet-src.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/leaflet` if it exists or add a new declaration (.d.ts) file containing `declare module 'leaflet';`
+src/components/corporate-training/mobile-why-aia.tsx(75,7): error TS2322: Type 'boolean | RefObject<any>' is not assignable to type 'Ref<HTMLDivElement> | undefined'.
+  Type 'false' is not assignable to type 'Ref<HTMLDivElement> | undefined'.
+src/components/corporate-training/mobile-why-aia.tsx(265,9): error TS2322: Type 'boolean | RefObject<any>' is not assignable to type 'Ref<HTMLDivElement> | undefined'.
+  Type 'false' is not assignable to type 'Ref<HTMLDivElement> | undefined'.
+src/components/courses/cams/cams-youtube.tsx(31,20): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<string>'.
+src/components/courses/cfe-curriculam/join-prep.tsx(30,5): error TS7034: Variable 'referralCache' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/courses/cfe-curriculam/join-prep.tsx(31,5): error TS7034: Variable 'referralFetchPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/courses/cfe-curriculam/join-prep.tsx(62,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/courses/cfe-curriculam/join-prep.tsx(65,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/courses/cfe-curriculam/join-prep.tsx(68,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/courses/cfe-curriculam/join-prep.tsx(80,11): error TS7005: Variable 'referralCache' implicitly has an 'any' type.
+src/components/courses/cfe-curriculam/join-prep.tsx(84,11): error TS7005: Variable 'referralFetchPromise' implicitly has an 'any' type.
+src/components/courses/cfe-curriculam/join-prep.tsx(156,11): error TS2353: Object literal may only specify known properties, and 'reffered_from' does not exist in type 'SetStateAction<{ userName: string; userMobile: string; userWhatsapp: string; userEmail: string; userLocation: string; userMessage: string; referred_from: string; userType: any; userCourse: any; utm_source: string; utm_medium: string; utm_campaign: string; }>'.
+src/components/courses/common/course-enquiry-form.tsx(59,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CIA: { courseCode: string; title: string; description: string; consultationText: string; }; CFE: { courseCode: string; title: string; description: string; consultationText: string; }; "CIA Challenge": { ...; }; CISA: { ...; }; CAMS: { ...; }; }'.
+src/components/courses/common/course-enquiry-form.tsx(59,38): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CIA: { courseCode: string; title: string; description: string; consultationText: string; }; CFE: { courseCode: string; title: string; description: string; consultationText: string; }; "CIA Challenge": { ...; }; CISA: { ...; }; CAMS: { ...; }; }'.
+src/components/courses/common/course-enquiry-form.tsx(69,5): error TS7034: Variable 'referralCache' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/courses/common/course-enquiry-form.tsx(70,5): error TS7034: Variable 'referralFetchPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/courses/common/course-enquiry-form.tsx(128,11): error TS7005: Variable 'referralCache' implicitly has an 'any' type.
+src/components/courses/common/course-enquiry-form.tsx(132,11): error TS7005: Variable 'referralFetchPromise' implicitly has an 'any' type.
+src/components/courses/common/course-journey.tsx(49,22): error TS2322: Type '{ children: any; className: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'children' does not exist on type 'IntrinsicAttributes'.
+src/components/courses/common/course-map.tsx(3,15): error TS7016: Could not find a declaration file for module 'leaflet'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/leaflet/dist/leaflet-src.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/leaflet` if it exists or add a new declaration (.d.ts) file containing `declare module 'leaflet';`
+src/components/courses/common/course-youtube-lecture.tsx(38,20): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<string>'.
+src/components/courses/common/testimonials-with-marquee-course.tsx(40,22): error TS2353: Object literal may only specify known properties, and '["--duration"]' does not exist in type 'Properties<string | number, string & {}>'.
+src/components/enroll/enrool-map.tsx(3,15): error TS7016: Could not find a declaration file for module 'leaflet'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/leaflet/dist/leaflet-src.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/leaflet` if it exists or add a new declaration (.d.ts) file containing `declare module 'leaflet';`
+src/components/enroll/enrool-map.tsx(119,9): error TS7034: Variable 'lastUpdateLng' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/enroll/enrool-map.tsx(124,9): error TS7005: Variable 'lastUpdateLng' implicitly has an 'any' type.
+src/components/enroll/enrool-map.tsx(125,33): error TS7005: Variable 'lastUpdateLng' implicitly has an 'any' type.
+src/components/enroll/enrool-map.tsx(209,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/enroll/enrool-map.tsx(212,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/google-analytics/google-analytics.tsx(6,5): error TS7034: Variable 'gtagLoadPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/google-analytics/google-analytics.tsx(10,14): error TS2339: Property '__GA_LOADED__' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(11,21): error TS2339: Property '__AIA_LOAD_GTAG__' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(12,19): error TS2339: Property '__AIA_LOAD_GTAG__' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(14,7): error TS7005: Variable 'gtagLoadPromise' implicitly has an 'any' type.
+src/components/google-analytics/google-analytics.tsx(21,25): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(22,16): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(24,14): error TS2339: Property '__GA_LOADED__' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(28,14): error TS2339: Property '__GA_LOADED__' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(45,16): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/components/google-analytics/google-analytics.tsx(46,14): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/components/home/home-contact.tsx(10,5): error TS7034: Variable 'referralCache' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/home/home-contact.tsx(11,5): error TS7034: Variable 'referralFetchPromise' implicitly has type 'any' in some locations where its type cannot be determined.
+src/components/home/home-contact.tsx(42,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/home/home-contact.tsx(45,42): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/home/home-contact.tsx(48,44): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/components/home/home-contact.tsx(60,11): error TS7005: Variable 'referralCache' implicitly has an 'any' type.
+src/components/home/home-contact.tsx(64,11): error TS7005: Variable 'referralFetchPromise' implicitly has an 'any' type.
+src/components/home/home-contact.tsx(287,21): error TS2322: Type 'string' is not assignable to type 'number'.
+src/components/home/home-hero.tsx(255,20): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ home: { image: string; alt: string; link: null; }; "about-aia": { image: string; alt: string; link: null; }; "cfe-curriculum": { image: string; alt: string; link: null; }; "cia-curriculum": { image: string; alt: string; link: string; }; ... 7 more ...; "cisa-free-resources": { ...; }; }'.
+src/components/home/home-hero.tsx(269,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ home: { image: string; alt: string; link: null; }; "about-aia": { image: string; alt: string; link: null; }; "cfe-curriculum": { image: string; alt: string; link: null; }; "cia-curriculum": { image: string; alt: string; link: string; }; ... 7 more ...; "cisa-free-resources": { ...; }; }'.
+src/components/home/home-hero.tsx(330,19): error TS2339: Property 'srcSet' does not exist on type '{ id: any; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(332,19): error TS2339: Property 'sizes' does not exist on type '{ id: any; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(333,19): error TS2339: Property 'width' does not exist on type '{ id: any; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(334,19): error TS2339: Property 'height' does not exist on type '{ id: any; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(572,40): error TS2339: Property 'width' does not exist on type '{ id: number; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(573,41): error TS2339: Property 'height' does not exist on type '{ id: number; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-hero.tsx(574,40): error TS2339: Property 'sizes' does not exist on type '{ id: number; imageUrl: string; link: any; alt: any; }'.
+src/components/home/home-map.tsx(3,15): error TS7016: Could not find a declaration file for module 'leaflet'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/leaflet/dist/leaflet-src.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/leaflet` if it exists or add a new declaration (.d.ts) file containing `declare module 'leaflet';`
+src/components/home/home-map.tsx(174,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(178,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(182,25): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(189,9): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(193,25): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(195,22): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-map.tsx(203,25): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/components/home/home-passout.tsx(76,16): error TS2786: 'TestimonialsColumn' cannot be used as a JSX component.
+  Its type '(props: any, className: any) => React.JSX.Element' is not a valid JSX element type.
+    Type '(props: any, className: any) => React.JSX.Element' is not assignable to type '(props: any) => ReactNode | Promise<ReactNode>'.
+      Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/home/home-passout.tsx(77,16): error TS2786: 'TestimonialsColumn' cannot be used as a JSX component.
+  Its type '(props: any, className: any) => React.JSX.Element' is not a valid JSX element type.
+    Type '(props: any, className: any) => React.JSX.Element' is not assignable to type '(props: any) => ReactNode | Promise<ReactNode>'.
+      Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/home/home-passout.tsx(82,16): error TS2786: 'TestimonialsColumn' cannot be used as a JSX component.
+  Its type '(props: any, className: any) => React.JSX.Element' is not a valid JSX element type.
+    Type '(props: any, className: any) => React.JSX.Element' is not assignable to type '(props: any) => ReactNode | Promise<ReactNode>'.
+      Target signature provides too few arguments. Expected 2 or more, but got 1.
+src/components/home/home-review.tsx(7,31): error TS7016: Could not find a declaration file for module 'react-lazy-load-image-component'. 'D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-lazy-load-image-component/build/index.js' implicitly has an 'any' type.
+  Try `npm i --save-dev @types/react-lazy-load-image-component` if it exists or add a new declaration (.d.ts) file containing `declare module 'react-lazy-load-image-component';`
+src/components/home/home-review.tsx(89,19): error TS2322: Type '(options?: RefetchOptions | undefined) => Promise<QueryObserverResult<any, Error>>' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Types of parameters 'options' and 'event' are incompatible.
+    Type 'MouseEvent<HTMLButtonElement, MouseEvent>' has no properties in common with type 'RefetchOptions'.
+src/components/home/testimonialsection-color.tsx(56,22): error TS2353: Object literal may only specify known properties, and '["--duration"]' does not exist in type 'Properties<string | number, string & {}>'.
+src/components/passout/alumni-directory.tsx(255,9): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ PwC: string; Deloitte: string; EY: string; KPMG: string; HSBC: string; "Deutsche Bank": string; UBS: string; "Induslnd bank": string; BDO: string; }'.
+src/components/passout/alumni-directory.tsx(755,14): error TS2322: Type '{ children: string; className: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'children' does not exist on type 'IntrinsicAttributes'.
+src/components/passout/alumni-directory.tsx(1290,110): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CFE: string; CIA: string; CAMS: string; CIAC: string; }'.
+src/components/passout/passout-result.tsx(203,24): error TS2353: Object literal may only specify known properties, and '["--duration"]' does not exist in type 'Properties<string | number, string & {}>'.
+src/components/passout/passout-stories-slug.tsx(292,33): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; "CIA Part 1": string; "CIA Part 2": string; "CIA Part 3": string; CIAC: string; CISA: string; }'.
+src/components/passout/passout-stories-slug.tsx(292,77): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; "CIA Part 1": string; "CIA Part 2": string; "CIA Part 3": string; CIAC: string; CISA: string; }'.
+src/components/passout/passout-success.tsx(176,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CFE: string; CIA: string; CAMS: string; }'.
+src/components/passout/passout-success.tsx(188,22): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; CIAC: string; }'.
+src/components/passout/passout-success.tsx(189,28): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CAMS: string; CFE: string; CIA: string; CIAC: string; }'.
+src/components/SectionHeading/SectionHeadingH1.tsx(42,10): error TS2322: Type '{ children: any[]; className: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'children' does not exist on type 'IntrinsicAttributes'.
+src/components/ui/carousel.tsx(91,7): error TS2322: Type '{ carouselRef: EmblaViewportRefType; api: EmblaCarouselType | undefined; opts: any; orientation: any; scrollPrev: () => void; scrollNext: () => void; canScrollPrev: boolean; canScrollNext: boolean; }' is not assignable to type 'null'.
+src/components/ui/form.tsx(19,32): error TS2322: Type '{ name: any; }' is not assignable to type 'null'.
+src/components/ui/form.tsx(38,49): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/ui/form.tsx(44,24): error TS2339: Property 'name' does not exist on type 'never'.
+src/components/ui/form.tsx(58,31): error TS2322: Type '{ id: string; }' is not assignable to type 'null'.
+src/components/ui/resizable.tsx(12,23): error TS2339: Property 'PanelGroup' does not exist on type 'typeof import("D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-resizable-panels/dist/react-resizable-panels")'.
+src/components/ui/resizable.tsx(27,23): error TS2339: Property 'PanelResizeHandle' does not exist on type 'typeof import("D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-resizable-panels/dist/react-resizable-panels")'.
+src/components/ui/resizable.tsx(39,24): error TS2339: Property 'PanelResizeHandle' does not exist on type 'typeof import("D:/CLIENT_PROJECTS/aia-nextjs/node_modules/react-resizable-panels/dist/react-resizable-panels")'.
+src/components/ui/testimonial-slider-1.tsx(584,15): error TS2322: Type '{ key: number; src: any; alt: any; title: any; custom: string; variants: { enter: (direction: any) => { y: string; opacity: number; }; center: { y: number; opacity: number; }; exit: (direction: any) => { y: string; opacity: number; }; }; ... 9 more ...; onLoad: () => void; }' is not assignable to type 'IntrinsicAttributes & Omit<HTMLMotionProps<"img">, "ref"> & RefAttributes<HTMLImageElement>'.
+  Property 'fetchpriority' does not exist on type 'IntrinsicAttributes & Omit<HTMLMotionProps<"img">, "ref"> & RefAttributes<HTMLImageElement>'. Did you mean 'fetchPriority'?
+src/components/ui/waves-background.tsx(7,10): error TS2339: Property 'x' does not exist on type 'Grad'.
+src/components/ui/waves-background.tsx(8,10): error TS2339: Property 'y' does not exist on type 'Grad'.
+src/components/ui/waves-background.tsx(9,10): error TS2339: Property 'z' does not exist on type 'Grad'.
+src/components/ui/waves-background.tsx(12,17): error TS2339: Property 'x' does not exist on type 'Grad'.
+src/components/ui/waves-background.tsx(12,30): error TS2339: Property 'y' does not exist on type 'Grad'.
+src/components/ui/waves-background.tsx(18,10): error TS2339: Property 'grad3' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(32,10): error TS2339: Property 'p' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(50,10): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(51,10): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(59,28): error TS2339: Property 'p' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(59,55): error TS2339: Property 'p' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(60,12): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(60,27): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(61,12): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(61,28): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(61,50): error TS2339: Property 'grad3' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(77,22): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(77,37): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(78,22): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(78,37): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(79,22): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(79,41): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(80,22): error TS2339: Property 'gradP' does not exist on type 'Noise'.
+src/components/ui/waves-background.tsx(80,41): error TS2339: Property 'perm' does not exist on type 'Noise'.
+src/layout/navbar.tsx(198,9): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ "/about-aia": () => Promise<typeof import("D:/CLIENT_PROJECTS/aia-nextjs/src/pages/About/About")>; "/cfe-curriculum": () => Promise<typeof import("D:/CLIENT_PROJECTS/aia-nextjs/src/pages/Courses/CFECurriculam")>; ... 10 more ...; "/contact": () => Promise<...>; }'.
+src/layout/navbar.tsx(199,7): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ "/about-aia": () => Promise<typeof import("D:/CLIENT_PROJECTS/aia-nextjs/src/pages/About/About")>; "/cfe-curriculum": () => Promise<typeof import("D:/CLIENT_PROJECTS/aia-nextjs/src/pages/Courses/CFECurriculam")>; ... 10 more ...; "/contact": () => Promise<...>; }'.
+src/lib/router-shim.tsx(67,39): error TS2349: This expression is not callable.
+  Type 'never' has no call signatures.
+src/lib/thankYou.ts(90,30): error TS2353: Object literal may only specify known properties, and 'state' does not exist in type '{ replace?: boolean | undefined; }'.
+src/pages/Blog/blog-course.tsx(142,30): error TS2339: Property 'toUpperCase' does not exist on type 'string | string[]'.
+  Property 'toUpperCase' does not exist on type 'string[]'.
+src/pages/Blog/blog-course.tsx(148,59): error TS2339: Property 'toLowerCase' does not exist on type 'string | string[]'.
+  Property 'toLowerCase' does not exist on type 'string[]'.
+src/pages/Blog/blog-course.tsx(191,61): error TS2339: Property 'toLowerCase' does not exist on type 'string | string[]'.
+  Property 'toLowerCase' does not exist on type 'string[]'.
+src/pages/Blog/blog-course.tsx(218,12): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CFE: string; CIA: string; CAMS: string; }'.
+src/pages/Blog/blog-details.tsx(313,12): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CIA: string; CAMS: string; CFE: string; default: string; }'.
+src/pages/Blog/blog-details.tsx(569,39): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ h1: string; h2: string; h3: string; h4: string; h5: string; h6: string; p: string; }'.
+src/pages/Blog/Blog.tsx(43,49): error TS2339: Property '__SSG_BLOGS__' does not exist on type 'Window & typeof globalThis'.
+src/pages/Blog/Blog.tsx(44,21): error TS2339: Property '__SSG_BLOGS__' does not exist on type 'Window & typeof globalThis'.
+src/pages/Blog/Blog.tsx(56,49): error TS2339: Property '__SSG_BLOGS__' does not exist on type 'Window & typeof globalThis'.
+src/pages/Blog/Blog.tsx(57,21): error TS2339: Property '__SSG_BLOGS__' does not exist on type 'Window & typeof globalThis'.
+src/pages/Blog/Blog.tsx(403,37): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CFE: string; CIA: string; CAMS: string; }'.
+src/pages/Blog/Blog.tsx(436,24): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ CFE: string; CIA: string; CAMS: string; }'.
+src/pages/corporate-training/corporate-training.tsx(71,22): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(77,20): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ whyAia: { current: null; }; partner: { current: null; }; quote1: { current: null; }; deliver: { current: null; }; carousel: { current: null; }; connection: { current: null; }; quote2: { current: null; }; highlight: { ...; }; faq: { ...; }; trainer: { ...; }; review: { ...; }; }'.
+  No index signature with a parameter of type 'string' was found on type '{ whyAia: { current: null; }; partner: { current: null; }; quote1: { current: null; }; deliver: { current: null; }; carousel: { current: null; }; connection: { current: null; }; quote2: { current: null; }; highlight: { ...; }; faq: { ...; }; trainer: { ...; }; review: { ...; }; }'.
+src/pages/corporate-training/corporate-training.tsx(81,9): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ whyAia: { current: null; }; partner: { current: null; }; quote1: { current: null; }; deliver: { current: null; }; carousel: { current: null; }; connection: { current: null; }; quote2: { current: null; }; highlight: { ...; }; faq: { ...; }; trainer: { ...; }; review: { ...; }; }'.
+  No index signature with a parameter of type 'string' was found on type '{ whyAia: { current: null; }; partner: { current: null; }; quote1: { current: null; }; deliver: { current: null; }; carousel: { current: null; }; connection: { current: null; }; quote2: { current: null; }; highlight: { ...; }; faq: { ...; }; trainer: { ...; }; review: { ...; }; }'.
+src/pages/corporate-training/corporate-training.tsx(140,18): error TS2339: Property 'partner' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(148,18): error TS2339: Property 'quote1' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(163,18): error TS2339: Property 'deliver' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(171,18): error TS2339: Property 'carousel' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(179,18): error TS2339: Property 'connection' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(190,18): error TS2339: Property 'quote2' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(205,18): error TS2339: Property 'highlight' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(213,18): error TS2339: Property 'faq' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(221,18): error TS2339: Property 'trainer' does not exist on type '{ whyAia: boolean; }'.
+src/pages/corporate-training/corporate-training.tsx(229,18): error TS2339: Property 'review' does not exist on type '{ whyAia: boolean; }'.
+src/pages/free-resources/cams-free-resources/cams-free-resources.tsx(127,31): error TS2322: Type '{ slug: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'slug' does not exist on type 'IntrinsicAttributes'.
+src/pages/free-resources/cfe-free-resources.tsx(181,31): error TS2322: Type '{ slug: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'slug' does not exist on type 'IntrinsicAttributes'.
+src/pages/free-resources/cia-free-resources/cia-free-resources.tsx(123,31): error TS2322: Type '{ slug: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'slug' does not exist on type 'IntrinsicAttributes'.
+src/pages/ThankYou/ThankYou.tsx(17,66): error TS2339: Property 'from' does not exist on type '{}'.
+src/pages/ThankYou/ThankYou.tsx(22,14): error TS2339: Property 'dataLayer' does not exist on type 'Window & typeof globalThis'.
+src/pages/ThankYou/ThankYou.tsx(22,33): error TS2339: Property 'dataLayer' does not exist on type 'Window & typeof globalThis'.
+src/pages/ThankYou/ThankYou.tsx(23,25): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/pages/ThankYou/ThankYou.tsx(24,16): error TS2339: Property 'gtag' does not exist on type 'Window & typeof globalThis'.
+src/pages/ThankYou/ThankYou.tsx(30,16): error TS2339: Property 'dataLayer' does not exist on type 'Window & typeof globalThis'.

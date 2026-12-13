@@ -1,0 +1,171 @@
+"use client";
+import { BASE_URL } from "@/api/base-url";
+import OptimizedImage from "@/components/common/optmized-image";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { useMemo } from "react";
+
+import { SERVER_NO_IMAGE, getImageBase } from "@/modules/aia-times/aia-times.constants";
+
+export default function PrMediaSection() {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["aia-times-pr"],
+    queryFn: async () => {
+      const res = await axios.get(`${BASE_URL}/api/getPrAIATime`);
+      return res.data;
+    },
+  });
+
+  const prItems = useMemo(() => {
+    const imageBase = getImageBase(data, "Pr");
+    const noImage = getImageBase(data, "No Image") || SERVER_NO_IMAGE;
+    const items = Array.isArray(data?.data) ? [...data.data] : [];
+
+    // Ensure newest PR is always first dynamically
+    items.sort((a: any, b: any) => (Number(b.id) || 0) - (Number(a.id) || 0));
+
+    return items.map((item: any) => ({
+      id: item.id,
+      title: item.pr_heading || item.button_title,
+      buttonTitle: item.button_title,
+      link: item.pr_link,
+      image: item.pr_l_image ? `${imageBase}${item.pr_l_image}` : noImage,
+      alt: item.pr_image_alt || item.button_title || "AIA media feature",
+    }));
+  }, [data]);
+
+  const featured = prItems[0];
+  const rightItems = prItems.slice(1, 4);
+  const bottomItems = prItems.slice(4);
+
+  if (isLoading) {
+    return (
+      <section className="bg-[#ECECEC] py-12 md:py-16">
+        <div className="mx-auto max-w-340 px-4 sm:px-6 lg:px-8">
+          <div className="h-96 shimmer" />
+        </div>
+      </section>
+    );
+  }
+
+  if (isError || !featured) return null;
+
+  return (
+    <section className="bg-[#ECECEC] py-10 md:py-14">
+      <div className="mx-auto max-w-340 px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <h2 className="text-4xl font-extrabold leading-tight text-logo-color md:text-6xl">
+            News & Media <span className="text-[#F3831C]">Spotlights</span>
+          </h2>
+          <p className="mt-4 text-base font-medium text-black md:text-lg">
+            Explore our latest media features, recognitions, and industry
+            mentions.
+          </p>
+        </div>
+
+        <div className="mt-9 grid gap-6 lg:grid-cols-[1.7fr_1fr]">
+          <div>
+            <a
+              href={featured.link} title={featured.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+            >
+              <div className="overflow-hidden border-2 border-[#F3831C] bg-white">
+                <OptimizedImage
+                  src={featured.image}
+                  alt={featured.alt}
+                  width={980}
+                  height={620}
+                  className="w-full h-auto min-h-[360px] object-contain"
+                  onError={(event: any) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = SERVER_NO_IMAGE;
+                  }}
+                />
+              </div>
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="whitespace-pre-line text-xl font-extrabold italic leading-snug text-logo-color underline decoration-black underline-offset-3">
+                  {featured.title}
+                </h3>
+                <span className="inline-flex min-h-7 w-fit shrink-0 items-center justify-center rounded-full border border-[#F3831C] px-3 py-1 text-[11px] font-bold text-logo-color  transition-colors group-hover:bg-[#F3831C] group-hover:text-white">
+                  Read More on {featured.buttonTitle}
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <div className="grid gap-4">
+            {rightItems.map((item: any) => (
+              <a
+                key={item.id}
+                href={item.link} title={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-3 sm:grid-cols-[190px_1fr] sm:items-center"
+              >
+                <div className="overflow-hidden border-2 border-[#F3831C] bg-white">
+                  <OptimizedImage
+                    src={item.image}
+                    alt={item.alt}
+                    width={320}
+                    height={230}
+                    className="h-auto w-full object-contain"
+                    onError={(event: any) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = SERVER_NO_IMAGE;
+                    }}
+                  />
+                </div>
+                <div>
+                  <h3 className="whitespace-pre-line text-base font-extrabold italic leading-snug text-logo-color underline decoration-black underline-offset-3">
+                    {item.title}
+                  </h3>
+                  <span className="mt-3 inline-flex min-h-7 w-fit items-center justify-center rounded-full border border-[#F3831C] px-3 py-1 text-[10px] font-bold text-logo-color transition-colors group-hover:bg-[#F3831C] group-hover:text-white">
+                    Read More on {item.buttonTitle}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {bottomItems.length > 0 && (
+          <div className="mt-10 flex overflow-x-auto gap-5 pb-4 scrollbar-thin scrollbar-thumb-[#F3831C]/20 scrollbar-track-transparent">
+            {bottomItems.map((item: any) => (
+              <a
+                key={item.id}
+                href={item.link} title={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-3 sm:grid-cols-[150px_1fr] sm:items-center w-[280px] sm:w-[360px] md:w-[380px] shrink-0"
+              >
+                <div className="overflow-hidden border-2 border-[#F3831C] bg-white">
+                  <OptimizedImage
+                    src={item.image}
+                    alt={item.alt}
+                    width={260}
+                    height={180}
+                    className="h-auto w-full object-contain"
+                    onError={(event: any) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = SERVER_NO_IMAGE;
+                    }}
+                  />
+                </div>
+                <div>
+                  <h3 className="whitespace-pre-line text-sm font-extrabold italic leading-snug text-logo-color underline decoration-black underline-offset-3">
+                    {item.title}
+                  </h3>
+                  <span className="mt-3 inline-flex min-h-7 w-fit items-center justify-center rounded-full border border-[#F3831C] px-3 py-1 text-[10px] font-bold text-logo-color transition-colors group-hover:bg-[#F3831C] group-hover:text-white">
+                    Read More on {item.buttonTitle}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
